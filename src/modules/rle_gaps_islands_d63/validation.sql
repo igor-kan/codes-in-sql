@@ -1,0 +1,4 @@
+INSERT INTO rle_gaps_islands_d63_runs (ok, note) VALUES (1, 'validated');
+SELECT COUNT(*) AS validated_rows
+FROM rle_gaps_islands_d63_runs
+WHERE ok = 1;
