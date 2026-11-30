@@ -1,0 +1,4 @@
+CREATE TEMP TABLE _control_chart_moving_range_d63_prop(flag INTEGER);
+CREATE TEMP TRIGGER _control_chart_moving_range_d63_prop_trg BEFORE INSERT ON _control_chart_moving_range_d63_prop
+BEGIN SELECT CASE WHEN NOT ((SELECT COUNT(*) FROM v_d63_control WHERE ucl_x100_num < lcl_x100_num OR den <= 0 OR lcl_x100_num > 100 * sum_x * (n - 1) OR 100 * sum_x * (n - 1) > ucl_x100_num) = 0 AND (SELECT COUNT(*) FROM d63_control_points p JOIN v_d63_control c ON c.series_id = p.series_id WHERE 100 * p.x * c.den < c.lcl_x100_num OR 100 * p.x * c.den > c.ucl_x100_num) = 0 AND (SELECT COUNT(*) FROM v_d63_control) = (SELECT COUNT(DISTINCT series_id) FROM d63_control_points)) THEN RAISE(ABORT, 'property assertion failed for control_chart_moving_range_d63') END; END;
+INSERT INTO _control_chart_moving_range_d63_prop VALUES (1);
