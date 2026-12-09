@@ -1,0 +1,6 @@
+CREATE TABLE d68_zeller_dates (id INTEGER PRIMARY KEY, y INTEGER NOT NULL, m0 INTEGER NOT NULL CHECK(m0 BETWEEN 1 AND 12), d INTEGER NOT NULL CHECK(d BETWEEN 1 AND 31));
+CREATE INDEX idx_d68_zeller_dates ON d68_zeller_dates(id);
+CREATE TABLE IF NOT EXISTS zeller_weekday_d68_meta (
+    meta_key TEXT PRIMARY KEY,
+    meta_val TEXT NOT NULL
+);
