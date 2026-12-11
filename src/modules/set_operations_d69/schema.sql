@@ -1,0 +1,6 @@
+CREATE TABLE d69_set_a (v INTEGER PRIMARY KEY);
+CREATE TABLE d69_set_b (v INTEGER PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS set_operations_d69_meta (
+    meta_key TEXT PRIMARY KEY,
+    meta_val TEXT NOT NULL
+);
