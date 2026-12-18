@@ -1,0 +1,5 @@
+INSERT INTO d71_exp_users VALUES ('control', 1, 1), ('control', 2, 1), ('control', 3, 0), ('control', 4, 0), ('control', 5, 0), ('control', 6, 0), ('control', 7, 0), ('control', 8, 0), ('control', 9, 0), ('control', 10, 0), ('treatment', 1, 1), ('treatment', 2, 1), ('treatment', 3, 1), ('treatment', 4, 0), ('treatment', 5, 0), ('treatment', 6, 0), ('treatment', 7, 0), ('treatment', 8, 0), ('treatment', 9, 0), ('treatment', 10, 0);
+CREATE TEMP TABLE _ab_conversion_uplift_d71_chk(flag INTEGER);
+CREATE TEMP TRIGGER _ab_conversion_uplift_d71_chk_trg BEFORE INSERT ON _ab_conversion_uplift_d71_chk
+BEGIN SELECT CASE WHEN NOT ((SELECT rate FROM v_d71_uplift WHERE variant = 'control') = 0.2 AND (SELECT rel_lift FROM v_d71_uplift WHERE variant = 'control') = 1.0 AND (SELECT rate FROM v_d71_uplift WHERE variant = 'treatment') = 0.3 AND (SELECT rel_lift FROM v_d71_uplift WHERE variant = 'treatment') = 1.5) THEN RAISE(ABORT, 'unit assertion failed for ab_conversion_uplift_d71') END; END;
+INSERT INTO _ab_conversion_uplift_d71_chk VALUES (1);
