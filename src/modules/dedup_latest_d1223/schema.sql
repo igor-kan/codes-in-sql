@@ -1,0 +1,5 @@
+CREATE TABLE d1223_cdc (entity TEXT NOT NULL, ts INTEGER NOT NULL, seq INTEGER NOT NULL, val TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS dedup_latest_d1223_meta (
+    meta_key TEXT PRIMARY KEY,
+    meta_val TEXT NOT NULL
+);
