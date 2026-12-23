@@ -1,0 +1,5 @@
+CREATE TABLE d1223_sku (sku TEXT PRIMARY KEY, rev REAL NOT NULL CHECK(rev > 0));
+CREATE TABLE IF NOT EXISTS pareto_sku_d1223_meta (
+    meta_key TEXT PRIMARY KEY,
+    meta_val TEXT NOT NULL
+);
