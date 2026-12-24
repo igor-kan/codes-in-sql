@@ -1,0 +1,5 @@
+CREATE TABLE d1224_rev (seg TEXT NOT NULL, yr INTEGER NOT NULL, rev REAL NOT NULL CHECK(rev > 0), PRIMARY KEY(seg, yr));
+CREATE TABLE IF NOT EXISTS yoy_delta_d1224_meta (
+    meta_key TEXT PRIMARY KEY,
+    meta_val TEXT NOT NULL
+);
