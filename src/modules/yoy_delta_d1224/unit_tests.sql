@@ -1,0 +1,5 @@
+INSERT INTO d1224_rev VALUES ('CLOUD',2023,100),('CLOUD',2024,150),('CLOUD',2025,180);
+CREATE TEMP TABLE _yoy_delta_d1224_chk(flag INTEGER);
+CREATE TEMP TRIGGER _yoy_delta_d1224_chk_trg BEFORE INSERT ON _yoy_delta_d1224_chk
+BEGIN SELECT CASE WHEN NOT ((SELECT yoy_pct FROM v_d1224_yoy WHERE seg='CLOUD' AND yr=2024) = 50.0 AND (SELECT yoy_pct FROM v_d1224_yoy WHERE seg='CLOUD' AND yr=2025) = 20.0) THEN RAISE(ABORT, 'unit assertion failed for yoy_delta_d1224') END; END;
+INSERT INTO _yoy_delta_d1224_chk VALUES (1);
