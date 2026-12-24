@@ -1,0 +1,5 @@
+CREATE TABLE d1224_sensor (sid TEXT NOT NULL, ts INTEGER NOT NULL, val REAL NOT NULL, PRIMARY KEY(sid, ts));
+CREATE TABLE IF NOT EXISTS moving_avg5_d1224_meta (
+    meta_key TEXT PRIMARY KEY,
+    meta_val TEXT NOT NULL
+);
