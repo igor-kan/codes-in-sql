@@ -1,0 +1,5 @@
+CREATE TABLE d1224_bookings (res TEXT NOT NULL, id INTEGER NOT NULL, s_ts INTEGER NOT NULL, e_ts INTEGER NOT NULL CHECK(e_ts > s_ts), PRIMARY KEY(id));
+CREATE TABLE IF NOT EXISTS overlap_pairs_d1224_meta (
+    meta_key TEXT PRIMARY KEY,
+    meta_val TEXT NOT NULL
+);
